@@ -162,7 +162,7 @@ Put 2–4 short asides in `<aside class="side">` (definitions, "by the way" note
 
 ## Step 5 — Capture the learning journey (only if a visual was built)
 
-If you built the HTML in Step 4, offer to seal the lesson into a single shareable image — a **learning-journey card** that captures the round trip: the question they asked, the visual that made it click, and the takeaway they keep. It's for their own memory and for sharing with others.
+If you built the HTML in Step 4, offer to seal the lesson into a single shareable image — a **learning-journey card** that captures the round trip: the question they asked and the takeaway they keep. It's for their own memory and for sharing with others.
 
 Ask **one** question — this doubles as the opt-in. Use the picker UI if available (`AskUserQuestion`), otherwise inline:
 
@@ -170,107 +170,91 @@ Ask **one** question — this doubles as the opt-in. Use the picker UI if availa
 
 If they pass, you're done. If they answer, append the card to the **bottom of the same HTML file** (keep it one self-contained artifact), re-save, and tell them to scroll to the end and hit **Download PNG** (it saves a 1200×630 image they can drop into Slack, notes, a tweet, etc.).
 
-**The card is a three-act journey, not a data dump:**
+**The card is text-forward — the insight is the hero, not a diagram.** Two beats:
 1. **The question** — "I wanted to understand…" → their original prompt/topic, in their own words.
-2. **Seeing it** — a *compact static SVG* that distills the figure (not a literal capture of the live one — a clean stand-in that always rasterizes), plus one short line on why seeing it landed.
-3. **What clicked** — their reflection, verbatim, set as the closing pull-quote — the payoff.
+2. **What clicked** — their reflection, verbatim, set as the big closing pull-quote — the payoff.
 
 Keep the card's text pitched at the same gauged level from Step 1.
+
+**The whole card is ONE inline SVG** — title, labels, and quotes are all SVG `<text>`/`<tspan>`, with no HTML and no `<foreignObject>`. This is what makes the PNG export reliable in *every* browser including Safari, and guarantees the download is pixel-identical to what's on screen. SVG text doesn't wrap, so **pre-break the question and takeaway into `<tspan>` lines** yourself (≈58 characters/line for the 25px question, ≈48 for the 40px takeaway). Hard-code the palette colors — CSS variables don't resolve once an SVG is rasterized.
 
 **Locked card style — append this verbatim to the `<style>` block:**
 
 ```css
-/* ===== learning-journey card ===== */
-.journey-wrap{max-width:1200px;width:100%;margin:46px auto 0;overflow:hidden}
-.journey-card{width:1200px;height:630px;background:var(--paper);color:var(--ink);font-family:var(--body);
-  padding:54px 58px;display:flex;flex-direction:column;border:1px solid var(--rule);border-top:5px solid var(--accent)}
-.jc-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--ui);
-  text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:700;color:var(--accent)}
-.jc-top .made{color:var(--muted);letter-spacing:.12em;font-weight:600}
-.jc-title{font-family:var(--display);font-size:2.7rem;line-height:1.05;font-weight:700;letter-spacing:-.012em;margin:14px 0 18px}
-.jc-rule{border:none;border-top:1px solid var(--rule);margin:0 0 26px}
-.jc-body{display:grid;grid-template-columns:430px 1fr;gap:42px;flex:1;min-height:0}
-.jc-visual{border:1px solid var(--rule);background:#fbf8f1;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:18px;min-height:0}
-.jc-visual svg{max-width:100%;max-height:100%;height:auto}
-.jc-beats{display:flex;flex-direction:column;gap:18px;min-height:0}
-.jc-beat .lbl{font-family:var(--ui);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:var(--accent);display:block;margin-bottom:6px}
-.jc-beat .lbl .n{font-family:var(--mono);margin-right:9px;opacity:.8}
-.jc-q{font-size:1.16rem;line-height:1.46;color:var(--ink-soft)}
-.jc-seeing{font-size:1.02rem;line-height:1.5;color:var(--muted);font-style:italic}
-.jc-takeaway{font-family:var(--display);font-style:italic;font-size:1.5rem;line-height:1.34;color:var(--ink-soft);border-left:3px solid var(--accent);padding-left:20px;margin-top:auto}
+/* ===== learning-journey share card (pure SVG — exports cleanly in every browser) ===== */
+.journey-wrap{max-width:1200px;width:100%;margin:46px auto 0}
+.journey-card{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.07),0 16px 46px rgba(0,0,0,.14)}
 .jc-actions{max-width:1200px;margin:14px auto 0;display:flex;gap:12px;align-items:center}
 .jc-actions button{font-family:var(--ui);font-size:13px;font-weight:600;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:9px 16px;cursor:pointer}
 .jc-actions .hint{font-family:var(--ui);font-size:12.5px;color:var(--muted)}
 ```
 
-**Locked card markup — paste below the `</article>`; fill the four placeholders, keep everything else:**
+**Locked card markup — paste below the `</article>`. Fill the placeholders and pre-wrap the quote lines into `<tspan>`s; keep the structure:**
 
 ```html
 <div class="journey-wrap">
-  <div class="journey-card" id="journeyCard">
-    <div class="jc-top"><span>A Learning Journey</span><span class="made">made with the explain skill</span></div>
-    <div class="jc-title">THE TOPIC TITLE</div>
-    <hr class="jc-rule">
-    <div class="jc-body">
-      <div class="jc-visual">
-        <!-- PLACEHOLDER 1: a compact static SVG that distills the figure. Use the palette
-             colors directly (#9a2b25 accent, #ddd2bf rule, #fbf8f1 panel, #1c1714 ink,
-             #6b6155 muted) — CSS vars don't resolve inside the rasterized SVG, so hard-code
-             them here. Keep it to a viewBox ~360×300, a few labeled shapes. A diagram, not the
-             full interactive figure. -->
-      </div>
-      <div class="jc-beats">
-        <div class="jc-beat"><span class="lbl"><span class="n">01</span>I wanted to understand</span>
-          <div class="jc-q">"PLACEHOLDER 2: their original prompt / topic, in their words"</div></div>
-        <div class="jc-beat"><span class="lbl"><span class="n">02</span>Seeing it</span>
-          <div class="jc-seeing">PLACEHOLDER 3: one line on why the picture did what prose couldn't.</div></div>
-        <div class="jc-beat"><span class="lbl"><span class="n">03</span>What clicked</span>
-          <div class="jc-takeaway">"PLACEHOLDER 4: their reflection, verbatim"</div></div>
-      </div>
-    </div>
-  </div>
+  <svg id="journeyCard" class="journey-card" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Learning journey">
+    <rect x="0" y="0" width="1200" height="630" fill="#f7f3ea"/>
+    <rect x="0" y="0" width="1200" height="6" fill="#9a2b25"/>
+    <rect x="0.75" y="0.75" width="1198.5" height="628.5" fill="none" stroke="#ddd2bf" stroke-width="1.5"/>
+
+    <text x="72" y="86" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700" letter-spacing="3.2" fill="#9a2b25">A LEARNING JOURNEY</text>
+    <text x="1128" y="86" text-anchor="end" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="#6b6155">MADE WITH THE EXPLAIN SKILL</text>
+    <line x1="72" y1="110" x2="1128" y2="110" stroke="#ddd2bf" stroke-width="1"/>
+
+    <text x="72" y="162" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="#9a2b25">I WANTED TO UNDERSTAND</text>
+    <text font-family="Georgia,'Times New Roman',serif" font-size="25" fill="#3a322b">
+      <!-- their question, in their words, wrapped to ~58 chars/line -->
+      <tspan x="72" y="200">&#8220;QUESTION LINE 1</tspan>
+      <tspan x="72" y="233">QUESTION LINE 2&#8221;</tspan>
+    </text>
+
+    <rect x="72" y="300" width="5" height="212" fill="#9a2b25"/>
+    <text x="100" y="328" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="#9a2b25">WHAT CLICKED</text>
+    <text font-family="Georgia,'Iowan Old Style','Times New Roman',serif" font-style="italic" font-weight="700" fill="#1c1714">
+      <!-- their reflection, verbatim, wrapped to ~48 chars/line; 2–4 lines, 52px apart -->
+      <tspan x="100" y="382" font-size="40">&#8220;TAKEAWAY LINE 1</tspan>
+      <tspan x="100" y="434" font-size="40">TAKEAWAY LINE 2</tspan>
+      <tspan x="100" y="486" font-size="40">TAKEAWAY LINE 3&#8221;</tspan>
+    </text>
+
+    <text x="100" y="558" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" letter-spacing="0.3" fill="#6b6155">THE TOPIC TITLE</text>
+  </svg>
 </div>
 <div class="jc-actions">
   <button onclick="downloadJourney()">Download PNG</button>
-  <span class="hint">…or just screenshot the card above.</span>
+  <span class="hint">Saves a 1200&#215;630 PNG &mdash; works in every browser.</span>
 </div>
 ```
+
+If the takeaway is 2 or 4 lines instead of 3, center it in the y≈300–512 band (keep ~52px between lines) and resize the accent `<rect x="72" …>` bar to cover them.
 
 **Locked download script — paste once before `</body>`; replace `SLUG` with the topic slug:**
 
 ```html
 <script>
-function jcBuildSvg(){
-  var card=document.getElementById('journeyCard'),W=1200,H=630;
-  var css=Array.prototype.map.call(document.querySelectorAll('style'),function(s){return s.textContent;}).join('\n');
-  var clone=card.cloneNode(true);clone.style.transform='none';clone.style.margin='0';
-  var html=new XMLSerializer().serializeToString(clone);
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'">'
-    +'<foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">'
-    +'<style><![CDATA['+css+']]></style>'+html+'</div></foreignObject></svg>';
-}
 function downloadJourney(){
+  var svg=document.getElementById('journeyCard');
+  var s=new XMLSerializer().serializeToString(svg);
+  if(s.indexOf('xmlns=')===-1){s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');}
   var W=1200,H=630,SCALE=2,img=new Image();
   img.onload=function(){
     var c=document.createElement('canvas');c.width=W*SCALE;c.height=H*SCALE;
-    var ctx=c.getContext('2d');ctx.scale(SCALE,SCALE);ctx.drawImage(img,0,0);
+    var ctx=c.getContext('2d');ctx.scale(SCALE,SCALE);
+    ctx.fillStyle='#f7f3ea';ctx.fillRect(0,0,W,H);
+    ctx.drawImage(img,0,0,W,H);
     c.toBlob(function(blob){if(!blob)return;var a=document.createElement('a');
       a.href=URL.createObjectURL(blob);a.download='SLUG-journey.png';
       document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href);},1000);});
+      setTimeout(function(){URL.revokeObjectURL(a.href);},1000);},'image/png');
   };
-  img.onerror=function(){alert("Couldn't auto-generate the PNG in this browser — just screenshot the card above instead.");};
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(jcBuildSvg());
+  img.onerror=function(){alert("Couldn't generate the PNG here — you can screenshot the card instead.");};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
 }
-/* scale the fixed 1200px card down to fit narrow screens (capture stays full-size) */
-(function(){var card=document.getElementById('journeyCard');if(!card)return;var wrap=card.parentElement;
-  function fit(){var s=Math.min(1,wrap.clientWidth/1200);card.style.transformOrigin='top left';
-    card.style.transform='scale('+s+')';card.style.marginBottom=(s<1?630*(s-1):0)+'px';}
-  window.addEventListener('resize',fit);fit();})();
 </script>
 ```
 
-**Why it works offline:** the button serializes the card into an SVG `<foreignObject>`, inlines the page's CSS, paints it to a `<canvas>` at 2× and downloads via `toBlob` — pure browser APIs, no libraries, no network. Reliable in Chromium/Firefox; the visible "or screenshot" hint covers Safari, where `foreignObject→canvas` can come back blank. Hard-code colors inside the mini-SVG (CSS variables don't resolve once it's rasterized).
+**Why it works offline and everywhere:** the card *is* an SVG, so the button serializes that one element, paints it to a `<canvas>` at 2×, and downloads via `toBlob` — pure browser APIs, no libraries, no network. Because the card is native SVG (not HTML wrapped for rasterization), the canvas isn't tainted — so it works in Safari too (no blank-image fallback), and the PNG matches the on-screen card exactly.
 
 ## Notes
 

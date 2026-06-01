@@ -10,20 +10,18 @@ A small collection of portable AI assistant **skills** — reusable instruction 
 
 ## ✦ explain
 
-![A learning-journey card produced by the explain skill — "How Git Actually Works"](explain/examples/git-journey-card.png)
+![A real explainer the skill generated — "How Git Actually Works," an offline editorial page with an interactive staging-area simulator and margin sidenotes](explain/examples/git-preview.png)
 
 Ask it to explain something and it runs a real tutor's loop instead of dumping a wall of text:
 
 1. **Gauges your level** — a couple of quick multiple-choice questions about what you already know and what you're after.
 2. **Tailors a summary** — a short written explainer pitched at *your* level (beginner analogy vs. expert precision).
 3. **Offers a visual** — and if you say yes, builds a **self-contained, offline HTML page** that opens in your browser.
-4. **Captures the journey** — asks what clicked for you, then adds a shareable **learning-journey card** to the page: the question you asked → the visual that made it land → your takeaway. One **Download PNG** button saves it as a 1200×630 image for your notes or to share.
+4. **Captures the journey** — asks what clicked for you, then adds a shareable **learning-journey card** to the bottom of the page: your question and your takeaway, set as a clean editorial quote. One **Download PNG** button saves it as a 1200×630 image (works in every browser) for your notes or to share.
 
 The generated pages use a locked **"Broadsheet"** editorial design (serif body, warm paper, a single accent, margin sidenotes, and at most one interactive figure) — so they read like a magazine article, never like generic AI output. System fonts only; everything works by double-clicking, even on locked-down machines. The PNG export is pure browser (SVG → canvas), so it stays offline and dependency-free too.
 
-**See a real output:** [`explain/examples/git.html`](explain/examples/git.html) — *"How Git Actually Works,"* with a drive-it-yourself staging-area simulator and a learning-journey card at the foot of the page. Download it and open in any browser (GitHub won't render HTML inline).
-
-![The explain skill's output for "How Git Actually Works" — an editorial article with an interactive staging-area simulator and margin sidenotes](explain/examples/git-preview.png)
+**Try the real thing:** [`explain/examples/git.html`](explain/examples/git.html) — download it and open in any browser to drive the staging-area simulator yourself (GitHub won't render HTML inline).
 
 ### Quick install
 
@@ -53,8 +51,7 @@ skills/
    ├─ INSTALL.md             # install guide (Copilot + Claude + paste-to-install)
    └─ examples/
       ├─ git.html               # sample generated output
-      ├─ git-preview.png        # README screenshot — the article
-      └─ git-journey-card.png   # README screenshot — the learning-journey card
+      └─ git-preview.png        # README screenshot of the rendered page
 ```
 
 ## Adding another skill
