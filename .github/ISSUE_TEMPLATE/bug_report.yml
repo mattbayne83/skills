@@ -1,0 +1,57 @@
+name: Bug report
+description: A skill isn't behaving the way it should
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill?
+      options:
+        - explain
+        - other / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: assistant
+    attributes:
+      label: Which assistant?
+      options:
+        - GitHub Copilot (VS Code)
+        - Claude Code
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Assistant / editor version
+      placeholder: "e.g. VS Code 1.96, Copilot Chat 0.23"
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did the skill do, and what did you expect instead?
+      placeholder: "I ran `/explain ...` and it ... but I expected ..."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact prompt / trigger you used helps a lot.
+      placeholder: |
+        1. Triggered with: `/explain how TLS works`
+        2. Answered the questions ...
+        3. ...
+    validations:
+      required: false
+  - type: textarea
+    id: output
+    attributes:
+      label: Sample output (optional)
+      description: Paste the generated text/HTML, or attach the file. Drag-and-drop works.
+    validations:
+      required: false

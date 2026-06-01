@@ -1,0 +1,42 @@
+name: New skill idea
+description: Propose a new skill for the collection
+title: "[Skill] "
+labels: ["skill idea"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Skill name
+      placeholder: "e.g. summarize, review-pr, changelog"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What would it do?
+      description: One or two sentences. What's the one job it does well?
+    validations:
+      required: true
+  - type: textarea
+    id: triggers
+    attributes:
+      label: How would you invoke it?
+      description: Trigger phrases (Claude) or the slash command you'd type (Copilot).
+      placeholder: "/summarize <url>, 'summarize this thread', ..."
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input → output
+      description: A concrete example helps shape the design.
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Sanity check
+      options:
+        - label: It does one focused thing (not three things bundled together)
+        - label: It can stay tool-agnostic (works in both Copilot and Claude)
+        - label: Any generated artifact can be self-contained / offline

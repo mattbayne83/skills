@@ -160,7 +160,120 @@ Put 2–4 short asides in `<aside class="side">` (definitions, "by the way" note
    If you're unsure of the platform, check it (e.g. `uname`) and pick accordingly. If the open command isn't available or fails, don't error out — just give the user the file path to open manually.
 4. Tell the user the file path and one line on what the page contains / how to interact with it.
 
+## Step 5 — Capture the learning journey (only if a visual was built)
+
+If you built the HTML in Step 4, offer to seal the lesson into a single shareable image — a **learning-journey card** that captures the round trip: the question they asked, the visual that made it click, and the takeaway they keep. It's for their own memory and for sharing with others.
+
+Ask **one** question — this doubles as the opt-in. Use the picker UI if available (`AskUserQuestion`), otherwise inline:
+
+> "Want to capture this as a shareable learning-journey card? If so, in a sentence or two — what's the one thing that clicked for you?"
+
+If they pass, you're done. If they answer, append the card to the **bottom of the same HTML file** (keep it one self-contained artifact), re-save, and tell them to scroll to the end and hit **Download PNG** (it saves a 1200×630 image they can drop into Slack, notes, a tweet, etc.).
+
+**The card is a three-act journey, not a data dump:**
+1. **The question** — "I wanted to understand…" → their original prompt/topic, in their own words.
+2. **Seeing it** — a *compact static SVG* that distills the figure (not a literal capture of the live one — a clean stand-in that always rasterizes), plus one short line on why seeing it landed.
+3. **What clicked** — their reflection, verbatim, set as the closing pull-quote — the payoff.
+
+Keep the card's text pitched at the same gauged level from Step 1.
+
+**Locked card style — append this verbatim to the `<style>` block:**
+
+```css
+/* ===== learning-journey card ===== */
+.journey-wrap{max-width:1200px;width:100%;margin:46px auto 0;overflow:hidden}
+.journey-card{width:1200px;height:630px;background:var(--paper);color:var(--ink);font-family:var(--body);
+  padding:54px 58px;display:flex;flex-direction:column;border:1px solid var(--rule);border-top:5px solid var(--accent)}
+.jc-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--ui);
+  text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:700;color:var(--accent)}
+.jc-top .made{color:var(--muted);letter-spacing:.12em;font-weight:600}
+.jc-title{font-family:var(--display);font-size:2.7rem;line-height:1.05;font-weight:700;letter-spacing:-.012em;margin:14px 0 18px}
+.jc-rule{border:none;border-top:1px solid var(--rule);margin:0 0 26px}
+.jc-body{display:grid;grid-template-columns:430px 1fr;gap:42px;flex:1;min-height:0}
+.jc-visual{border:1px solid var(--rule);background:#fbf8f1;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:18px;min-height:0}
+.jc-visual svg{max-width:100%;max-height:100%;height:auto}
+.jc-beats{display:flex;flex-direction:column;gap:18px;min-height:0}
+.jc-beat .lbl{font-family:var(--ui);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:var(--accent);display:block;margin-bottom:6px}
+.jc-beat .lbl .n{font-family:var(--mono);margin-right:9px;opacity:.8}
+.jc-q{font-size:1.16rem;line-height:1.46;color:var(--ink-soft)}
+.jc-seeing{font-size:1.02rem;line-height:1.5;color:var(--muted);font-style:italic}
+.jc-takeaway{font-family:var(--display);font-style:italic;font-size:1.5rem;line-height:1.34;color:var(--ink-soft);border-left:3px solid var(--accent);padding-left:20px;margin-top:auto}
+.jc-actions{max-width:1200px;margin:14px auto 0;display:flex;gap:12px;align-items:center}
+.jc-actions button{font-family:var(--ui);font-size:13px;font-weight:600;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:9px 16px;cursor:pointer}
+.jc-actions .hint{font-family:var(--ui);font-size:12.5px;color:var(--muted)}
+```
+
+**Locked card markup — paste below the `</article>`; fill the four placeholders, keep everything else:**
+
+```html
+<div class="journey-wrap">
+  <div class="journey-card" id="journeyCard">
+    <div class="jc-top"><span>A Learning Journey</span><span class="made">made with the explain skill</span></div>
+    <div class="jc-title">THE TOPIC TITLE</div>
+    <hr class="jc-rule">
+    <div class="jc-body">
+      <div class="jc-visual">
+        <!-- PLACEHOLDER 1: a compact static SVG that distills the figure. Use the palette
+             colors directly (#9a2b25 accent, #ddd2bf rule, #fbf8f1 panel, #1c1714 ink,
+             #6b6155 muted) — CSS vars don't resolve inside the rasterized SVG, so hard-code
+             them here. Keep it to a viewBox ~360×300, a few labeled shapes. A diagram, not the
+             full interactive figure. -->
+      </div>
+      <div class="jc-beats">
+        <div class="jc-beat"><span class="lbl"><span class="n">01</span>I wanted to understand</span>
+          <div class="jc-q">"PLACEHOLDER 2: their original prompt / topic, in their words"</div></div>
+        <div class="jc-beat"><span class="lbl"><span class="n">02</span>Seeing it</span>
+          <div class="jc-seeing">PLACEHOLDER 3: one line on why the picture did what prose couldn't.</div></div>
+        <div class="jc-beat"><span class="lbl"><span class="n">03</span>What clicked</span>
+          <div class="jc-takeaway">"PLACEHOLDER 4: their reflection, verbatim"</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="jc-actions">
+  <button onclick="downloadJourney()">Download PNG</button>
+  <span class="hint">…or just screenshot the card above.</span>
+</div>
+```
+
+**Locked download script — paste once before `</body>`; replace `SLUG` with the topic slug:**
+
+```html
+<script>
+function jcBuildSvg(){
+  var card=document.getElementById('journeyCard'),W=1200,H=630;
+  var css=Array.prototype.map.call(document.querySelectorAll('style'),function(s){return s.textContent;}).join('\n');
+  var clone=card.cloneNode(true);clone.style.transform='none';clone.style.margin='0';
+  var html=new XMLSerializer().serializeToString(clone);
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'">'
+    +'<foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">'
+    +'<style><![CDATA['+css+']]></style>'+html+'</div></foreignObject></svg>';
+}
+function downloadJourney(){
+  var W=1200,H=630,SCALE=2,img=new Image();
+  img.onload=function(){
+    var c=document.createElement('canvas');c.width=W*SCALE;c.height=H*SCALE;
+    var ctx=c.getContext('2d');ctx.scale(SCALE,SCALE);ctx.drawImage(img,0,0);
+    c.toBlob(function(blob){if(!blob)return;var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download='SLUG-journey.png';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},1000);});
+  };
+  img.onerror=function(){alert("Couldn't auto-generate the PNG in this browser — just screenshot the card above instead.");};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(jcBuildSvg());
+}
+/* scale the fixed 1200px card down to fit narrow screens (capture stays full-size) */
+(function(){var card=document.getElementById('journeyCard');if(!card)return;var wrap=card.parentElement;
+  function fit(){var s=Math.min(1,wrap.clientWidth/1200);card.style.transformOrigin='top left';
+    card.style.transform='scale('+s+')';card.style.marginBottom=(s<1?630*(s-1):0)+'px';}
+  window.addEventListener('resize',fit);fit();})();
+</script>
+```
+
+**Why it works offline:** the button serializes the card into an SVG `<foreignObject>`, inlines the page's CSS, paints it to a `<canvas>` at 2× and downloads via `toBlob` — pure browser APIs, no libraries, no network. Reliable in Chromium/Firefox; the visible "or screenshot" hint covers Safari, where `foreignObject→canvas` can come back blank. Hard-code colors inside the mini-SVG (CSS variables don't resolve once it's rasterized).
+
 ## Notes
 
 - Keep the whole interaction efficient. The Socratic step is two questions deep at most before the user gets value — don't turn it into a quiz.
 - Everything adapts to the topic. A picker question, a summary, or a visual that's identical regardless of subject means you've stopped tailoring.
+- The journey card only makes sense after a visual exists — don't offer it if the user declined the visual in Step 3.

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to install a skill
+    url: https://github.com/mattbayne83/skills#quick-install
+    about: Install steps for Copilot and Claude Code are in the README.
+  - name: How to add a skill
+    url: https://github.com/mattbayne83/skills/blob/main/CONTRIBUTING.md
+    about: Conventions and the checklist for contributing a new skill.
