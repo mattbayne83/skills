@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opportunity Brief — Predictive Load ETA</title>
+<style>
+/* =====================================================================
+   ONEOK / Swift Design System — Opportunity Brief
+   Aligned to ONEOK Brand Visual Identity Guidelines (Feb 2026).
+   Tokens mirror swift-concepts/design-system/tokens.css.
+   ===================================================================== */
+
+:root{
+  --oneok-blue:#0077B8; --oneok-navy:#003A75; --blue-shade-1:#00649B; --blue-shade-2:#004368;
+  --blue-tint-1:#339DD9; --blue-tint-2:#66B6E2; --blue-tint-3:#99CEEC; --info-light:#EBF5FB;
+  --navy-tint-3:#99B0C8;
+  --ink:#171717; --ink-2:#545860; --ink-3:#7D7D7D;
+  --white:#FFFFFF; --page:#F5F5F5; --surface-alt:#EBEBEB;
+  --border:#E5E5E5; --border-2:#D8D8D8;
+  --green:#65A812; --green-light:#F1F7E8; --green-dark:#4E840E;
+  --yellow:#FFC835; --orange:#E86D00; --orange-light:#FFF0E5; --orange-dark:#B85600;
+  --font-sans:'Open Sans','Tahoma',system-ui,-apple-system,sans-serif;
+  --font-cond:'Open Sans Condensed','Tahoma','Arial Narrow',sans-serif;
+  --font-mono:'Consolas','Menlo','Courier New',monospace;
+  --shadow-lg:0 12px 32px rgba(0,58,117,.14),0 4px 8px rgba(23,23,23,.06);
+  --shadow-sm:0 1px 3px rgba(23,23,23,.08),0 1px 2px rgba(23,23,23,.04);
+  --tracking-caps:.08em;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:var(--font-sans);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:40px 18px 96px}
+.brief{max-width:900px;margin:0 auto;background:var(--white);box-shadow:var(--shadow-lg);border-radius:10px;overflow:hidden}
+.band{position:relative;background:var(--oneok-navy);color:var(--white);padding:38px 48px 34px;border-top:5px solid var(--oneok-blue)}
+.band::after{content:'';position:absolute;right:34px;top:30px;width:26px;height:26px;background:var(--oneok-blue);transform:rotate(45deg);opacity:.55}
+.eyebrow{font-family:var(--font-cond);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--blue-tint-2);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.eyebrow .dia{width:7px;height:7px;background:var(--oneok-blue);transform:rotate(45deg);display:inline-block}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:7px 15px;border-radius:999px;margin-bottom:18px}
+.chip .dia{width:8px;height:8px;transform:rotate(45deg);display:inline-block;background:currentColor}
+.chip.go{background:var(--green);color:#fff} .chip.sharpen{background:var(--yellow);color:#3a2e00}
+.chip.evidence{background:var(--oneok-blue);color:#fff} .chip.kill{background:var(--orange);color:#fff}
+.band h1{font-family:var(--font-sans);font-weight:800;font-size:2rem;line-height:1.12;letter-spacing:-.01em;color:#fff;margin-bottom:16px;max-width:24ch}
+.bet{font-family:var(--font-sans);font-weight:600;font-size:1.075rem;line-height:1.5;color:var(--blue-tint-3);max-width:62ch}
+.narrowed{font-size:12.5px;color:var(--navy-tint-3);margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.narrowed b{color:#fff;font-weight:700}
+section{padding:30px 48px;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+h2{font-family:var(--font-cond);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--oneok-blue);margin-bottom:18px;display:flex;align-items:center;gap:9px}
+h2 .dia{width:7px;height:7px;background:var(--oneok-blue);transform:rotate(45deg);display:inline-block}
+p{font-size:1rem;line-height:1.65;margin-bottom:.75em;color:var(--ink)}
+.lede{font-family:var(--font-sans);font-weight:600;font-size:1.075rem;line-height:1.6;color:var(--ink)}
+.muted{color:var(--ink-2)} .muted b{color:var(--ink)}
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.ledger .col{padding:20px 22px}
+.ledger .know{background:var(--green-light);border-right:1px solid var(--border)}
+.ledger .assume{background:var(--orange-light)}
+.ledger h3{font-family:var(--font-cond);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.ledger .know h3{color:var(--green-dark)} .ledger .assume h3{color:var(--orange-dark)}
+.ledger ul{list-style:none;padding:0} .ledger li{font-size:.92rem;line-height:1.5;color:var(--ink);padding-left:20px;position:relative;margin-bottom:11px}
+.ledger li:last-child{margin-bottom:0}
+.ledger .know li::before{content:'';position:absolute;left:2px;top:.4em;width:8px;height:8px;background:var(--green);transform:rotate(45deg)}
+.ledger .assume li::before{content:'?';position:absolute;left:3px;top:0;color:var(--orange-dark);font-weight:800}
+.confidence{display:flex;align-items:center;gap:11px;margin-top:20px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:11px;height:11px;background:var(--oneok-blue);transform:rotate(45deg);display:inline-block}
+.dots i.off{background:var(--border-2)}
+.tension{background:var(--info-light);border-left:4px solid var(--oneok-blue);padding:14px 18px;border-radius:0 6px 6px 0;margin-top:18px;font-size:.93rem;line-height:1.55;color:var(--ink)}
+.tension b{color:var(--blue-shade-1);font-weight:700}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.scope .box{border:1px solid var(--border);border-radius:6px;padding:16px 18px}
+.scope .in{border-top:3px solid var(--green)} .scope .out{border-top:3px solid var(--border-2)}
+.scope h3{font-family:var(--font-cond);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.scope .in h3{color:var(--green-dark)} .scope .out h3{color:var(--ink-3)}
+.scope ul{list-style:none;padding:0} .scope li{font-size:.9rem;line-height:1.45;margin-bottom:9px;color:var(--ink);padding-left:16px;position:relative}
+.scope li::before{content:'';position:absolute;left:0;top:.5em;width:5px;height:5px;background:var(--ink-3);transform:rotate(45deg)}
+.slices{counter-reset:slice;list-style:none;padding:0}
+.slice{counter-increment:slice;position:relative;padding:16px 18px 16px 56px;border:1px solid var(--border);border-radius:6px;margin-bottom:11px}
+.slice::before{content:counter(slice);position:absolute;left:16px;top:15px;width:26px;height:26px;background:var(--oneok-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.slice b{display:block;font-family:var(--font-sans);font-weight:700;font-size:.98rem;color:var(--ink);margin-bottom:4px}
+.slice span{font-size:.89rem;color:var(--ink-2);line-height:1.5}
+.slice .tag{display:inline-block;font-family:var(--font-cond);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--oneok-blue);background:var(--info-light);padding:3px 9px;border-radius:4px;margin-top:9px}
+.deferred{font-size:.89rem;color:var(--ink-3);font-style:italic;margin-top:8px;line-height:1.5}
+.deferred code{font-family:var(--font-mono);font-size:.86em;background:var(--page);border:1px solid var(--border);padding:.08em .35em;border-radius:3px;font-style:normal;color:var(--blue-shade-1)}
+footer{padding:22px 48px;font-size:11.5px;color:var(--ink-3);background:var(--page);display:flex;align-items:center;gap:8px}
+footer .dia{width:6px;height:6px;background:var(--oneok-blue);transform:rotate(45deg);display:inline-block}
+@media(max-width:680px){
+  .band,section,footer{padding-left:26px;padding-right:26px}
+  .ledger,.scope{grid-template-columns:1fr}
+  .ledger .know{border-right:none;border-bottom:1px solid var(--border)}
+  .band h1{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+<article class="brief">
+  <div class="band">
+    <div class="eyebrow"><span class="dia"></span>Opportunity Brief · Swift</div>
+    <span class="chip evidence"><span class="dia"></span>Needs-evidence — don't build yet</span>
+    <h1>Predict load arrival ETAs for terminal planners</h1>
+    <p class="bet">Use historical load + telematics data to predict when a load will arrive, so terminal planners can staff and stage proactively instead of reacting.</p>
+  </div>
+
+  <section>
+    <h2><span class="dia"></span>The Premise</h2>
+    <p class="lede">Terminal planners react to loads as they show up rather than anticipating them — the claim is that better arrival prediction would let them staff and stage ahead, cutting idle time and scramble.</p>
+    <p class="muted"><b>Who:</b> planners at the busier terminals. <b>Cost of inaction (claimed):</b> wasted staffing and mis-staged bays — but unquantified, and it's not clear a forecast would change the decision.</p>
+  </section>
+
+  <section>
+    <h2><span class="dia"></span>Evidence Ledger</h2>
+    <div class="ledger">
+      <div class="col know"><h3>What we know</h3>
+        <ul>
+          <li>Planners do work reactively today — observed directly.</li>
+          <li>Some telematics / historical load data exists to draw on.</li>
+        </ul></div>
+      <div class="col assume"><h3>What we're assuming</h3>
+        <ul>
+          <li>That a better ETA would actually <i>change</i> a staffing or staging decision — untested.</li>
+          <li>That the data is accurate and complete enough to predict usefully — quality unverified.</li>
+          <li>That the reactive pain is costly enough to justify an ML build — anecdotal.</li>
+        </ul></div>
+    </div>
+    <div class="confidence">Confidence in the bet:
+      <span class="dots"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
+      low–moderate — plausible, but the value rests on three untested assumptions</div>
+    <div class="tension"><b>Why not just build it:</b> unlike a cheap frontend fix, this is a real ML model + data pipeline. The build-as-experiment shortcut doesn't apply — building first spends months to test assumptions we can validate in days. So: learn first.</div>
+  </section>
+
+  <section>
+    <h2><span class="dia"></span>What to Learn Next</h2>
+    <p class="lede">This isn't a no — it's an unproven yes. Here's the cheapest path to certainty, in order. Each step can kill the idea before the next one spends a dollar.</p>
+    <ol class="slices">
+      <li class="slice"><b>Shadow study — does the gap even exist?</b><span>Sit with 3 planners for a shift. Do they actually lack arrival info, and would an ETA change what they do? If they already know arrivals another way, stop here.</span><span class="tag">cheapest · 1 week</span></li>
+      <li class="slice"><b>Data-quality probe — is prediction even possible?</b><span>Sample the telematics/load history. Is it accurate and complete enough to predict ETAs at all? If the data's too thin, no model will save it.</span><span class="tag">kill-switch</span></li>
+      <li class="slice"><b>Wizard-of-Oz ETA — does the value land?</b><span>Hand-deliver <i>manual</i> ETA estimates to 2 terminals for a week (no model). Do staffing/staging decisions actually change? Measures the payoff before building anything.</span><span class="tag">proves value</span></li>
+    </ol>
+    <p class="deferred">Decision gate: only if all three come back positive does this graduate to a <code>GO</code> with a real build. Any one failing is a cheap, early <code>KILL</code> — which is the point.</p>
+  </section>
+
+  <footer><span class="dia"></span>Shaped via the gauntlet · verdict: NEEDS-EVIDENCE (learn before building) · generated 2026-06-01</footer>
+</article>
+</body>
+</html>

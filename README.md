@@ -7,6 +7,7 @@ A small collection of portable AI assistant **skills** — reusable instruction 
 | Skill | What it does | Install |
 |-------|--------------|---------|
 | [**explain**](explain/) | Teaches you any concept the Socratic way, then builds an interactive offline HTML explainer | [guide](explain/INSTALL.md) |
+| [**shape**](shape/) | Pressure-tests a product opportunity, renders a GO / SHARPEN / NEEDS-EVIDENCE / KILL verdict, then builds an ONEOK-styled Opportunity Brief | [guide](shape/INSTALL.md) |
 
 ## ✦ explain
 
@@ -37,6 +38,28 @@ Copy [`explain/SKILL.md`](explain/SKILL.md) to `~/.claude/skills/explain/SKILL.m
 
 Full step-by-step (and a paste-to-install option that works on any OS) is in **[explain/INSTALL.md](explain/INSTALL.md)**.
 
+## ✦ shape
+
+![A real Opportunity Brief the skill generated — a KILL verdict on a "real-time executive operations dashboard," with the orange verdict chip, an evidence ledger splitting what we know from what we're assuming, and a near-empty confidence meter](shape/examples/kill-preview.png)
+
+Built for the moment a team is about to build something *because it makes sense* — before anyone has checked whether the problem is real. Describe an opportunity and it runs a **challenge-first gauntlet** instead of nodding along:
+
+1. **Challenges it** — a Socratic interview, one question at a time: what's the actual pain, who *specifically* has it, is this evidence or assumption, what happens if we do nothing, what's the cheapest way to learn? It pushes back when an answer is an assumption dressed as a fact, and flags contradictions in real time.
+2. **Renders a gated verdict** — **GO**, **SHARPEN**, **NEEDS-EVIDENCE**, or **KILL**. The gate has teeth: only GO proceeds to a build. It can also *narrow* the bet ("GO — but on a smaller opportunity than you walked in with"), which is often the most valuable outcome.
+3. **Shapes the survivors** — turns the validated bet into an **Opportunity Brief**: a self-contained HTML one-pager with an **evidence ledger** (what we know vs. what we're assuming, with a confidence meter) and **3–6 ordered build slices** devs can parse into work.
+
+The brief uses a locked **ONEOK / Swift** design system — Process Blue, Navy, Open Sans, the angular diamond motif — so it reads like a real briefing document, not generic AI output. A KILL or NEEDS-EVIDENCE still produces a brief: the honest "why-not," plus what would change the verdict.
+
+**See real output:** [`shape/examples/`](shape/examples/) has a brief at each verdict — [GO](shape/examples/terminal-outage-alerts.html), [NEEDS-EVIDENCE](shape/examples/predictive-load-eta.html), [KILL](shape/examples/exec-ops-dashboard.html) (download and open in any browser; GitHub won't render HTML inline).
+
+### Quick install
+
+**GitHub Copilot (VS Code):** `Cmd/Ctrl+Shift+P` → **"Chat: New Prompt File"** → **User** → name it `shape` → paste [`shape/shape.prompt.md`](shape/shape.prompt.md) → in Agent mode, `/shape <your opportunity>`.
+
+**Claude Code:** copy [`shape/SKILL.md`](shape/SKILL.md) to `~/.claude/skills/shape/SKILL.md`, start a new session, then say *"shape this opportunity: …"* or *"is X worth building?"*
+
+Full guide in **[shape/INSTALL.md](shape/INSTALL.md)**.
+
 ## Repository layout
 
 ```
@@ -44,14 +67,23 @@ skills/
 ├─ README.md
 ├─ LICENSE
 ├─ .github/prompts/
-│  └─ explain.prompt.md      # makes /explain work when this repo is open in VS Code
-└─ explain/
+│  ├─ explain.prompt.md      # makes /explain work when this repo is open in VS Code
+│  └─ shape.prompt.md        # makes /shape work when this repo is open in VS Code
+├─ explain/
+│  ├─ SKILL.md               # Claude Code version
+│  ├─ explain.prompt.md      # GitHub Copilot version (canonical)
+│  ├─ INSTALL.md             # install guide (Copilot + Claude + paste-to-install)
+│  └─ examples/
+│     ├─ git.html               # sample generated output
+│     └─ git-preview.png        # README screenshot of the rendered page
+└─ shape/
    ├─ SKILL.md               # Claude Code version
-   ├─ explain.prompt.md      # GitHub Copilot version (canonical)
+   ├─ shape.prompt.md        # GitHub Copilot version (canonical)
    ├─ INSTALL.md             # install guide (Copilot + Claude + paste-to-install)
    └─ examples/
-      ├─ git.html               # sample generated output
-      └─ git-preview.png        # README screenshot of the rendered page
+      ├─ terminal-outage-alerts.html   # sample GO brief
+      ├─ predictive-load-eta.html      # sample NEEDS-EVIDENCE brief
+      └─ exec-ops-dashboard.html       # sample KILL brief
 ```
 
 ## Adding another skill
